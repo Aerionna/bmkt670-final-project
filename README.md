@@ -78,6 +78,7 @@ Run every command below from the repository's top-level folder.
 | `data/raw/` | Downloaded source files (created by the pipeline; ignored by Git). |
 | `data/clean/` | Cleaned tables and the ML feature table as CSV files (created by the pipeline; ignored by Git). |
 | `docs/` | Field sources, missing-data notes, model report, dashboard notes and model charts (`figures/`). |
+| `docs/data_flow.png` | Hand-drawn diagram showing how the sources move through the pipeline, database, model and dashboard. |
 | `etl/` | Extract scripts for the three sources, plus transform, load and quality-check scripts. |
 | `model/` | `train_model.py` trains and tests the model; it also saves `crossings_model.joblib` here (ignored by Git). |
 | `sql/` | `schema.sql`, the PostgreSQL table definitions. |
@@ -85,7 +86,6 @@ Run every command below from the repository's top-level folder.
 | `requirements.txt` | Exact versions of the Python packages. |
 | `.env.example` | Blank template of the required settings; copy it to `.env`. |
 | `db_check.py` | Quick test that the PostgreSQL connection works. |
-| `IMG_2176.jpeg` | Hand-drawn data-flow diagram. |
 
 ## AI Usage
 ChatGPT for Final Project scope and organization, ClaudeCode for coding assistance.
