@@ -20,24 +20,31 @@ One row in my ML feature table = one month of statewide Montana crossings.
 
 ## How to Run
 Prerequisites:
+- Python is installed (the project was built with Python 3.13).
 - PostgreSQL is running.
 - A local `.env` file in the repository's top-level folder contains `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` and `ANTHROPIC_API_KEY`. Every script reads the database password from `DB_PASSWORD` in this file, and `.env` is ignored by Git.
 
 Run every command below from the repository's top-level folder.
 
-1. Activate the virtual environment:
+1. Create the virtual environment (first time only):
 
    ```powershell
-   .venv\Scripts\Activate.ps1
+   python -m venv .venv
    ```
 
-2. Install the requirements if needed (the first time, or after `requirements.txt` changes):
+2. Activate the virtual environment:
 
    ```powershell
-   pip install -r requirements.txt
+   .\.venv\Scripts\Activate.ps1
    ```
 
-3. Run the pipeline first, so PostgreSQL is rebuilt and the saved model file exists:
+3. Install the requirements if needed (the first time, or after `requirements.txt` changes):
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+
+4. Run the pipeline first, so PostgreSQL is rebuilt and the saved model file exists:
 
    ```powershell
    python run_pipeline.py
@@ -45,7 +52,7 @@ Run every command below from the repository's top-level folder.
 
    This one command downloads all three raw sources, transforms them into clean tables and the ML feature table, recreates and loads the PostgreSQL database, runs all six quality checks, trains the model (saving its predictions and `model/crossings_model.joblib`), and writes the AI summaries. The final AI-summary step calls the Claude API; a normal full run costs about $0.01.
 
-4. Start the dashboard:
+5. Start the dashboard:
 
    ```powershell
    streamlit run dashboard/app.py
